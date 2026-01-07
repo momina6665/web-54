@@ -1,0 +1,80 @@
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+<h2>User Registration Form</h2>
+<form onsubmit="return validateForm()">
+    Name:
+    <input type="text" id="name">
+    <br><br>
+    Email:
+    <input type="text" id="email">
+    <br><br>
+    Password:
+    <input type="password" id="password">
+    <br><br>
+    Phone Number:
+    <input type="text" id="phone">
+    <br><br>
+    Date of Birth:
+    <input type="date" id="dob">
+    <br><br>
+    <input type="submit" value="Submit">
+</form>
+<script>
+function validateForm() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var phone = document.getElementById("phone").value;
+    if (name.length < 3) {
+        alert("Name must have at least 3 letters");
+        return false;
+    }
+    for (var i = 0; i < name.length; i++) {
+        var ch = name[i];
+        if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z'))) {
+            alert("Name should contain only alphabets");
+            return false;
+        }
+    }
+    if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        alert("Enter a valid email address");
+        return false;
+    }
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters long");
+        return false;
+    }
+    var hasUpper = false;
+    var hasLower = false;
+    var hasNumber = false;
+    var hasSpecial = false;
+    for (var i = 0; i < password.length; i++) {
+        var c = password[i];
+        if (c >= 'A' && c <= 'Z') hasUpper = true;
+        else if (c >= 'a' && c <= 'z') hasLower = true;
+        else if (c >= '0' && c <= '9') hasNumber = true;
+        else hasSpecial = true;
+    }
+    if (!hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+        alert("Password must contain uppercase, lowercase, number and special character");
+        return false;
+    }
+    if (phone.length !== 10) {
+        alert("Phone number must be 10 digits");
+        return false;
+    }
+    for (var i = 0; i < phone.length; i++) {
+        if (phone[i] < '0' || phone[i] > '9') {
+            alert("Phone number should contain only numbers");
+            return false;
+        }
+    }
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+</body>
+</html>
